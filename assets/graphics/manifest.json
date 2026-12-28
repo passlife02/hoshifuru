@@ -1,0 +1,167 @@
+{
+  "title_kicker": {
+    "w": 597,
+    "h": 29,
+    "file": "title_kicker.png"
+  },
+  "title_main": {
+    "w": 1346,
+    "h": 391,
+    "file": "title_main.png"
+  },
+  "title_cyan": {
+    "w": 1346,
+    "h": 391,
+    "file": "title_cyan.png"
+  },
+  "title_magenta": {
+    "w": 1346,
+    "h": 391,
+    "file": "title_magenta.png"
+  },
+  "title_black": {
+    "w": 1346,
+    "h": 391,
+    "file": "title_black.png"
+  },
+  "title_en": {
+    "w": 990,
+    "h": 88,
+    "file": "title_en.png"
+  },
+  "title_zh": {
+    "w": 608,
+    "h": 94,
+    "file": "title_zh.png"
+  },
+  "title_credit": {
+    "w": 911,
+    "h": 43,
+    "file": "title_credit.png"
+  },
+  "end_mark": {
+    "w": 332,
+    "h": 55,
+    "file": "end_mark.png"
+  },
+  "s1_label": {
+    "w": 338,
+    "h": 29,
+    "file": "s1_label.png"
+  },
+  "s1_main": {
+    "w": 716,
+    "h": 421,
+    "file": "s1_main.png"
+  },
+  "s1_en": {
+    "w": 626,
+    "h": 57,
+    "file": "s1_en.png"
+  },
+  "s2_label": {
+    "w": 337,
+    "h": 29,
+    "file": "s2_label.png"
+  },
+  "s2_main": {
+    "w": 725,
+    "h": 477,
+    "file": "s2_main.png"
+  },
+  "s2_cyan": {
+    "w": 725,
+    "h": 477,
+    "file": "s2_cyan.png"
+  },
+  "s2_magenta": {
+    "w": 725,
+    "h": 477,
+    "file": "s2_magenta.png"
+  },
+  "s2_en": {
+    "w": 400,
+    "h": 56,
+    "file": "s2_en.png"
+  },
+  "s2_zh": {
+    "w": 296,
+    "h": 78,
+    "file": "s2_zh.png"
+  },
+  "s3_label": {
+    "w": 392,
+    "h": 29,
+    "file": "s3_label.png"
+  },
+  "s3_main": {
+    "w": 894,
+    "h": 387,
+    "file": "s3_main.png"
+  },
+  "s3_cyan": {
+    "w": 894,
+    "h": 387,
+    "file": "s3_cyan.png"
+  },
+  "s3_rose": {
+    "w": 894,
+    "h": 387,
+    "file": "s3_rose.png"
+  },
+  "s3_en": {
+    "w": 720,
+    "h": 52,
+    "file": "s3_en.png"
+  },
+  "s3_zh": {
+    "w": 425,
+    "h": 77,
+    "file": "s3_zh.png"
+  },
+  "s4_main": {
+    "w": 1031,
+    "h": 401,
+    "file": "s4_main.png"
+  },
+  "s4_cyan": {
+    "w": 1031,
+    "h": 401,
+    "file": "s4_cyan.png"
+  },
+  "s4_magenta": {
+    "w": 1031,
+    "h": 401,
+    "file": "s4_magenta.png"
+  },
+  "s4_en": {
+    "w": 549,
+    "h": 68,
+    "file": "s4_en.png"
+  },
+  "s4_zh": {
+    "w": 398,
+    "h": 83,
+    "file": "s4_zh.png"
+  },
+  "s5_label": {
+    "w": 337,
+    "h": 29,
+    "file": "s5_label.png"
+  },
+  "s5_main": {
+    "w": 570,
+    "h": 378,
+    "file": "s5_main.png"
+  },
+  "s5_en": {
+    "w": 767,
+    "h": 56,
+    "file": "s5_en.png"
+  },
+  "s5_zh": {
+    "w": 423,
+    "h": 78,
+    "file": "s5_zh.png"
+  }
+}

@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Adobe / render working files
+ae/build.log
+ae/render/
+ae/qa/
+*.aep.bak
+*.aep~*
+*.log
+*.tmp
+~$*
+
+# Scratch / OS
+.DS_Store
+Thumbs.db
+docs/mock/

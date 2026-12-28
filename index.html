@@ -1,0 +1,824 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050711">
+  <meta name="description" content="HOSHIFURU · 星降る前に — 一部 10 秒原创动画片头：把标题色散、棱镜光扇、速度线与编辑式文字节奏熔成一道光。由 After Effects 原生工程与原创程序配乐构成。">
+  <meta property="og:title" content="HOSHIFURU · 星降る前に">
+  <meta property="og:description" content="在星光坠落之前，去见你。10 秒原创动画片头 / AE 原生工程 / 原创配乐。">
+  <meta property="og:image" content="docs/poster.jpg">
+  <title>HOSHIFURU · 星降る前に — Original Anime Title Sequence</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b1b'/%3E%3Cpath d='M39 12a23 23 0 1 0 11 37A19 19 0 0 1 39 12Z' fill='none' stroke='%23f7c777' stroke-width='4'/%3E%3Ccircle cx='45' cy='19' r='4' fill='%2373f4ff'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --ink: #050711;
+      --ink-2: #0a0d20;
+      --ink-3: #10152e;
+      --paper: #f2ead9;
+      --paper-ink: #111427;
+      --ivory: #fff4e2;
+      --muted: #a8aec7;
+      --gold: #f7c777;
+      --amber: #ff9f58;
+      --cyan: #73f4ff;
+      --magenta: #ff68b1;
+      --line: rgba(255, 255, 255, .12);
+      --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "SimSun", Georgia, serif;
+      --sans: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+      --tech: "Bahnschrift", "DIN Alternate", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+      --mono: "Consolas", "SFMono-Regular", "Menlo", monospace;
+      --wrap: min(1240px, calc(100% - 56px));
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--ink);
+      color: var(--ivory);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    body.lightbox-open { overflow: hidden; }
+    img, svg, video { display: block; }
+    a { color: inherit; }
+    button { font: inherit; }
+    ::selection { background: var(--gold); color: #14101a; }
+
+    .skip-link {
+      position: fixed; left: 16px; top: -60px; z-index: 200;
+      padding: 10px 16px; border-radius: 6px; background: var(--ivory); color: #0a0d20;
+      text-decoration: none; font-weight: 700; transition: top .2s ease;
+    }
+    .skip-link:focus { top: 12px; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+
+    /* ── Header ───────────────────────────────────────────── */
+    .site-header {
+      position: absolute; inset: 0 0 auto 0; z-index: 20;
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+      padding: 23px clamp(22px, 4.5vw, 72px);
+      background: linear-gradient(to bottom, rgba(4, 6, 18, .62), rgba(4, 6, 18, 0));
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 11px;
+      color: var(--ivory); text-decoration: none;
+      font-family: var(--tech); font-weight: 700; letter-spacing: .17em; font-size: 15px;
+    }
+    .brand svg { width: 25px; height: 25px; color: var(--gold); }
+    .brand small {
+      font-weight: 500; letter-spacing: .2em; color: var(--cyan);
+      padding-left: 11px; border-left: 1px solid rgba(255, 255, 255, .28); font-size: 11px;
+    }
+    .site-nav { display: flex; align-items: center; gap: clamp(18px, 2.5vw, 38px); }
+    .site-nav a {
+      position: relative; color: rgba(255, 244, 226, .76); text-decoration: none;
+      font-family: var(--tech); font-size: 12px; letter-spacing: .17em; font-weight: 600;
+      padding: 10px 0; transition: color .2s ease;
+    }
+    .site-nav a:not(.github):after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: 3px; height: 1px;
+      background: var(--cyan); transform: scaleX(0); transform-origin: right; transition: transform .28s ease;
+    }
+    .site-nav a:hover { color: #fff; }
+    .site-nav a:not(.github):hover:after { transform: scaleX(1); transform-origin: left; }
+    .site-nav .github {
+      border: 1px solid rgba(255, 255, 255, .34); border-radius: 999px;
+      padding: 9px 17px; color: var(--ivory); background: rgba(5, 7, 17, .24);
+      backdrop-filter: blur(10px); transition: border-color .2s ease, background .2s ease;
+    }
+    .site-nav .github:hover { border-color: var(--gold); background: rgba(247, 199, 119, .12); }
+    .site-nav .github span { display: inline-block; margin-left: 4px; color: var(--gold); }
+
+    /* ── Hero ─────────────────────────────────────────────── */
+    .hero {
+      position: relative; isolation: isolate; overflow: hidden;
+      min-height: 100svh; display: grid; place-items: center;
+      padding: 88px 0 36px; background: #040611;
+    }
+    .hero-aura {
+      position: absolute; inset: -42px; z-index: -2; width: calc(100% + 84px); height: calc(100% + 84px);
+      object-fit: cover; object-position: center 42%; filter: blur(28px) brightness(.37) saturate(1.3);
+      opacity: .82; transform: scale(1.06);
+    }
+    .hero:before {
+      content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+      background:
+        radial-gradient(ellipse at 50% 46%, transparent 0 27%, rgba(5, 7, 17, .24) 58%, rgba(5, 7, 17, .89) 100%),
+        linear-gradient(to bottom, rgba(5, 7, 17, .38), transparent 21%, transparent 77%, #050711 100%);
+    }
+    .hero-inner {
+      width: min(100%, 1680px);
+      display: flex; flex-direction: column; align-items: center; gap: clamp(24px, 3.5vh, 36px);
+      animation: heroEnter 1s cubic-bezier(.2, .75, .25, 1) both;
+    }
+    .hero-poster {
+      width: min(100vw, calc((100svh - 176px) * 16 / 9));
+      height: auto; aspect-ratio: 16 / 9; object-fit: cover;
+      box-shadow: 0 38px 110px rgba(0, 0, 0, .58), 0 0 0 1px rgba(255, 255, 255, .08);
+    }
+    .hero-actions { display: flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: 13px 28px; padding: 0 22px; }
+    .play-link {
+      appearance: none; border: 1px solid rgba(255, 244, 226, .52); border-radius: 999px;
+      padding: 12px 23px 12px 15px; color: var(--ivory); background: rgba(7, 10, 24, .48);
+      backdrop-filter: blur(14px); display: inline-flex; align-items: center; gap: 11px;
+      text-decoration: none; cursor: pointer; font-family: var(--tech); font-weight: 700;
+      letter-spacing: .16em; font-size: 12px; transition: background .25s, border-color .25s, transform .25s;
+    }
+    .play-link .play-dot {
+      width: 31px; height: 31px; border-radius: 50%; display: grid; place-items: center;
+      color: #17101b; background: var(--gold); transition: transform .25s ease;
+    }
+    .play-link svg { width: 12px; height: 12px; margin-left: 1px; }
+    .play-link:hover { background: rgba(247, 199, 119, .14); border-color: var(--gold); transform: translateY(-2px); }
+    .play-link:hover .play-dot { transform: scale(1.08); }
+    .hero-note {
+      margin: 0; color: rgba(255, 244, 226, .68); font-family: var(--tech); font-size: 11px;
+      line-height: 1.7; letter-spacing: .18em; text-align: center;
+    }
+    .hero-note strong { color: var(--cyan); font-weight: 600; }
+    .hero-copy { display: none; }
+
+    @keyframes heroEnter {
+      from { opacity: 0; transform: translateY(14px) scale(.985); }
+      to { opacity: 1; transform: none; }
+    }
+
+    /* ── Shared section typography ────────────────────────── */
+    .section { position: relative; padding: clamp(86px, 10vw, 138px) 0; overflow: hidden; }
+    .wrap { width: var(--wrap); margin-inline: auto; }
+    .section-kicker {
+      display: flex; align-items: center; gap: 12px; margin: 0 0 22px;
+      font: 700 11px/1.2 var(--mono); letter-spacing: .2em; text-transform: uppercase;
+      color: var(--cyan);
+    }
+    .section-kicker:before { content: ""; width: 28px; height: 1px; background: currentColor; }
+    .section-head {
+      display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(280px, .7fr);
+      gap: clamp(32px, 7vw, 110px); align-items: end; margin-bottom: clamp(36px, 5vw, 62px);
+    }
+    .display {
+      margin: 0; color: var(--ivory); font-family: var(--serif); font-weight: 700;
+      font-size: clamp(42px, 5.2vw, 80px); line-height: 1.12; letter-spacing: -.035em;
+    }
+    .display em { font-style: normal; color: var(--gold); }
+    .lede { margin: 0 0 5px; color: #b7bdd4; font-size: 15px; line-height: 1.95; max-width: 550px; }
+    .lede strong { color: var(--ivory); font-weight: 500; }
+
+    /* ── Film ─────────────────────────────────────────────── */
+    .film {
+      background:
+        radial-gradient(ellipse at 86% 0%, rgba(255, 104, 177, .1), transparent 39%),
+        radial-gradient(ellipse at 3% 63%, rgba(115, 244, 255, .085), transparent 42%),
+        var(--ink);
+    }
+    .film-frame {
+      position: relative; border-radius: 10px; background: #000;
+      box-shadow: 0 0 0 1px var(--line), 0 30px 90px rgba(0, 0, 0, .48), 0 0 90px rgba(108, 78, 220, .12);
+      overflow: hidden;
+    }
+    .film-frame:before, .film-frame:after {
+      content: ""; position: absolute; z-index: 2; width: 26px; height: 26px; pointer-events: none;
+    }
+    .film-frame:before { top: 0; left: 0; border-top: 1px solid rgba(255, 244, 226, .58); border-left: 1px solid rgba(255, 244, 226, .58); }
+    .film-frame:after { right: 0; bottom: 0; border-right: 1px solid rgba(255, 244, 226, .58); border-bottom: 1px solid rgba(255, 244, 226, .58); }
+    .film-frame video { width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; }
+    .film-meta {
+      margin-top: 26px; display: flex; justify-content: space-between; align-items: center;
+      gap: 26px 40px; flex-wrap: wrap;
+    }
+    .spec-row { display: flex; flex-wrap: wrap; gap: 0; margin: 0; padding: 0; list-style: none; }
+    .spec-row li { padding: 2px 25px; border-left: 1px solid var(--line); }
+    .spec-row li:first-child { padding-left: 0; border-left: 0; }
+    .spec-row b { display: block; margin-bottom: 5px; color: var(--ivory); font: 600 17px/1.25 var(--tech); letter-spacing: .035em; }
+    .spec-row span { display: block; color: #7f88a6; font: 600 9.5px/1.4 var(--mono); letter-spacing: .15em; text-transform: uppercase; }
+    .link-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      min-height: 42px; padding: 0 18px; border: 1px solid var(--line); border-radius: 6px;
+      color: var(--ivory); background: rgba(255, 255, 255, .035); text-decoration: none;
+      font: 600 11.5px/1 var(--tech); letter-spacing: .08em;
+      transition: border-color .2s, background .2s, color .2s, transform .2s;
+    }
+    .btn svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .btn:hover { transform: translateY(-2px); border-color: rgba(247, 199, 119, .65); background: rgba(247, 199, 119, .09); color: #fff9ed; }
+    .btn.primary { background: var(--gold); border-color: var(--gold); color: #17101b; font-weight: 700; }
+    .btn.primary:hover { background: #ffd99b; border-color: #ffd99b; color: #110c15; }
+
+    /* ── Storyboard ───────────────────────────────────────── */
+    .story { background: var(--paper); color: var(--paper-ink); }
+    .story:before {
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .46;
+      background-image: linear-gradient(rgba(17, 20, 39, .055) 1px, transparent 1px), linear-gradient(90deg, rgba(17, 20, 39, .055) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,.5), transparent 36%);
+    }
+    .story .wrap { position: relative; }
+    .story .section-kicker { color: #3450df; }
+    .story .display { color: #111427; }
+    .story .display em { color: #d85521; }
+    .story .lede { color: #4e5264; }
+    .story .lede strong { color: #161a33; }
+    .story-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 3.1vw, 42px) clamp(18px, 2.2vw, 30px);
+      margin: 0; padding: 0; list-style: none;
+    }
+    .story-grid li { min-width: 0; }
+    .thumb {
+      appearance: none; display: block; width: 100%; padding: 0; border: 0; background: transparent;
+      color: inherit; text-align: left; cursor: zoom-in;
+    }
+    .thumb:focus-visible, .btn:focus-visible, .site-nav a:focus-visible, .brand:focus-visible, .play-link:focus-visible, .fusion-link:focus-visible, .footer-link:focus-visible {
+      outline: 2px solid var(--cyan); outline-offset: 5px; border-radius: 4px;
+    }
+    .thumb-visual { position: relative; overflow: hidden; aspect-ratio: 16 / 9; background: #12162b; border-radius: 3px; box-shadow: 0 10px 26px rgba(25, 20, 30, .15); }
+    .thumb-visual img { width: 100%; height: 100%; object-fit: cover; transition: transform .55s cubic-bezier(.2, .7, .2, 1), filter .4s ease; }
+    .thumb-visual:after {
+      content: "VIEW STILL  ↗"; position: absolute; right: 12px; bottom: 11px; padding: 6px 8px;
+      color: #fff; background: rgba(5, 7, 17, .66); border: 1px solid rgba(255,255,255,.24);
+      font: 600 9px/1 var(--mono); letter-spacing: .12em; opacity: 0; transform: translateY(5px);
+      transition: opacity .25s ease, transform .25s ease; backdrop-filter: blur(8px);
+    }
+    .thumb:hover .thumb-visual img, .thumb:focus-visible .thumb-visual img { transform: scale(1.035); filter: saturate(1.12) brightness(1.05); }
+    .thumb:hover .thumb-visual:after, .thumb:focus-visible .thumb-visual:after { opacity: 1; transform: none; }
+    .thumb-caption { display: grid; grid-template-columns: auto 1fr auto; align-items: baseline; gap: 12px; padding: 15px 2px 0; }
+    .thumb-num { font: 700 11px/1 var(--mono); letter-spacing: .1em; color: #3450df; }
+    .thumb-title { font: 600 12px/1 var(--tech); letter-spacing: .16em; color: #12162e; }
+    .thumb-time { font: 500 10px/1 var(--mono); color: #74788a; }
+    .thumb-line {
+      grid-column: 1 / -1; margin: 0; padding-top: 1px; font-family: var(--serif); font-size: 15px;
+      font-weight: 600; line-height: 1.65; color: #2b2d40; letter-spacing: .02em;
+    }
+    .story-foot { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 22px; margin-top: 44px; color: #6c6f7f; font: 500 11px/1.7 var(--mono); letter-spacing: .035em; }
+    .story-foot .dot { width: 5px; height: 5px; border-radius: 50%; background: #d85521; }
+
+    /* ── Fusion ───────────────────────────────────────────── */
+    .fusion {
+      background:
+        radial-gradient(ellipse at 80% 24%, rgba(255, 104, 177, .13), transparent 32%),
+        radial-gradient(ellipse at 11% 85%, rgba(115, 244, 255, .1), transparent 35%),
+        #070b1b;
+    }
+    .fusion .display { max-width: 880px; }
+    .fusion-intro { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(280px, .58fr); gap: clamp(32px, 7vw, 110px); align-items: end; margin-bottom: clamp(38px, 5vw, 62px); }
+    .fusion-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .fcard {
+      --c: var(--gold);
+      position: relative; min-height: 342px; padding: 28px 25px 24px; border: 1px solid rgba(255, 255, 255, .1);
+      border-top: 2px solid var(--c); border-radius: 4px 4px 9px 9px;
+      background: linear-gradient(152deg, rgba(255, 255, 255, .068), rgba(255, 255, 255, .018) 56%, rgba(255, 255, 255, .035));
+      display: flex; flex-direction: column; overflow: hidden;
+      transition: transform .3s ease, border-color .3s ease, background .3s ease;
+    }
+    .fcard:after {
+      content: ""; position: absolute; inset: -60% -35% auto auto; width: 220px; height: 220px; border-radius: 50%;
+      background: var(--c); opacity: .085; filter: blur(38px); pointer-events: none; transition: opacity .3s ease;
+    }
+    .fcard:hover { transform: translateY(-5px); border-color: rgba(255,255,255,.2); border-top-color: var(--c); }
+    .fcard:hover:after { opacity: .18; }
+    .fcard.cyan { --c: var(--cyan); }
+    .fcard.pink { --c: var(--magenta); }
+    .fcard.violet { --c: #b9a0ff; }
+    .fcard-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 42px; }
+    .fcard-index { color: var(--c); font: 600 11px/1 var(--mono); letter-spacing: .12em; }
+    .fcard-tag { padding: 5px 8px; border: 1px solid rgba(255, 255, 255, .22); border-radius: 999px; color: #bcc4dd; font: 500 9px/1 var(--mono); letter-spacing: .1em; }
+    .fcard-icon { width: 38px; height: 38px; margin-bottom: 20px; fill: none; stroke: var(--c); stroke-width: 1.35; stroke-linecap: round; stroke-linejoin: round; }
+    .fcard h3 { margin: 0 0 12px; font: 600 clamp(24px, 2vw, 31px)/1.05 var(--serif); color: var(--ivory); letter-spacing: -.02em; }
+    .fcard p { margin: 0; font-size: 12.5px; line-height: 1.9; color: #a9b0c9; }
+    .fcard-stat { margin-top: auto; padding-top: 23px; color: var(--c); font: 600 9.5px/1.55 var(--mono); letter-spacing: .075em; }
+    .fusion-bottom {
+      margin-top: 34px; padding-top: 26px; border-top: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 18px 32px;
+    }
+    .credit-note { margin: 0; max-width: 780px; color: #8e97b5; font-size: 12px; line-height: 1.85; }
+    .credit-note strong { color: #dae0f6; font-weight: 500; }
+    .fusion-link {
+      display: inline-flex; align-items: center; gap: 10px; color: var(--gold); text-decoration: none;
+      font: 700 11px/1 var(--tech); letter-spacing: .13em; white-space: nowrap; transition: color .2s ease;
+    }
+    .fusion-link svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s ease; }
+    .fusion-link:hover { color: #ffe1ab; }
+    .fusion-link:hover svg { transform: translate(3px, -3px); }
+
+    /* ── Footer ───────────────────────────────────────────── */
+    .site-footer { background: #04060f; border-top: 1px solid rgba(255,255,255,.075); padding: 46px 0 38px; }
+    .footer-main { display: flex; align-items: flex-start; justify-content: space-between; gap: 36px; flex-wrap: wrap; }
+    .footer-title { margin: 0 0 8px; font: 600 27px/1.2 var(--serif); color: var(--ivory); letter-spacing: -.02em; }
+    .footer-sub { margin: 0; color: #77809b; font: 500 10px/1.8 var(--mono); letter-spacing: .06em; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 9px 26px; align-items: center; max-width: 690px; }
+    .footer-link { color: #b8bed4; text-decoration: none; font: 500 11px/1.6 var(--tech); letter-spacing: .08em; transition: color .2s ease; }
+    .footer-link:hover { color: var(--gold); }
+    .footer-rule { height: 1px; margin: 30px 0 20px; background: rgba(255,255,255,.08); }
+    .footer-small { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px 24px; margin: 0; color: #666f8a; font: 500 10px/1.7 var(--mono); letter-spacing: .04em; }
+
+    /* ── Lightbox · customised from UI design library“图片灯箱” ── */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 100; display: none; align-items: center; justify-content: center;
+      background: color-mix(in srgb, #000 93%, transparent); color: #fff;
+    }
+    .lightbox .big {
+      width: min(1480px, calc(100vw - 168px), calc((100vh - 130px) * 16 / 9));
+      aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden; background: #0a0d20;
+      box-shadow: 0 20px 70px color-mix(in srgb, #000 60%, transparent); will-change: transform;
+    }
+    .lightbox .big img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .lightbox .topbar {
+      position: absolute; top: 16px; left: 22px; right: 22px; display: flex; align-items: center; gap: 10px; color: #fff;
+    }
+    .lightbox .count { font: 600 11px/1 var(--mono); letter-spacing: .08em; font-variant-numeric: tabular-nums; color: #dbe1f4; }
+    .lightbox .caption { margin-left: 8px; padding-left: 16px; border-left: 1px solid rgba(255,255,255,.24); font: 500 11px/1.4 var(--tech); letter-spacing: .1em; color: #a8b2cf; }
+    .lightbox .tools { margin-left: auto; display: flex; gap: 8px; }
+    .lightbox .tool {
+      width: 38px; height: 38px; border: 0; border-radius: 10px; background: color-mix(in srgb, #fff 14%, transparent);
+      color: #fff; cursor: pointer; display: grid; place-items: center; padding: 0; text-decoration: none;
+      transition: background .15s ease, transform .12s ease;
+    }
+    .lightbox .tool:hover { background: color-mix(in srgb, #fff 27%, transparent); }
+    .lightbox .tool:active { transform: scale(.9); }
+    .lightbox .tool:focus-visible, .lightbox .nav:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+    .lightbox .tool svg { width: 17px; height: 17px; display: block; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .lightbox .nav {
+      position: absolute; top: 50%; width: 46px; height: 46px; margin-top: -23px; border: 0; border-radius: 50%;
+      background: color-mix(in srgb, #fff 16%, transparent); color: #fff; cursor: pointer;
+      display: grid; place-items: center; padding: 0; transition: background .15s ease, transform .12s ease;
+      backdrop-filter: blur(10px);
+    }
+    .lightbox .nav:hover { background: color-mix(in srgb, #fff 29%, transparent); }
+    .lightbox .nav:active { transform: scale(.9); }
+    .lightbox .nav.prev { left: 22px; }
+    .lightbox .nav.next { right: 22px; }
+    .lightbox .nav svg { width: 20px; height: 20px; display: block; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* ── Reveal on scroll (progressive enhancement) ───────── */
+    .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .75s ease, transform .75s cubic-bezier(.2, .7, .2, 1); }
+    .js .reveal.in { opacity: 1; transform: none; }
+
+    /* ── Responsive ───────────────────────────────────────── */
+    @media (max-width: 1080px) {
+      .fusion-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .fcard { min-height: 310px; }
+      .section-head, .fusion-intro { grid-template-columns: minmax(0, 1.1fr) minmax(260px, .72fr); gap: 42px; }
+    }
+    @media (max-width: 800px) {
+      :root { --wrap: min(100% - 40px, 620px); }
+      .site-header { padding: 18px 20px; }
+      .brand small { display: none; }
+      .site-nav { gap: 17px; }
+      .site-nav a { font-size: 10px; letter-spacing: .12em; }
+      .site-nav a[href="#fusion"] { display: none; }
+      .site-nav .github { padding: 8px 12px; }
+      .section-head, .fusion-intro { grid-template-columns: 1fr; gap: 22px; align-items: start; }
+      .section { padding: 82px 0; }
+      .display { font-size: clamp(38px, 10.4vw, 64px); }
+      .lede { font-size: 14px; }
+      .story-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 18px; }
+      .film-meta { align-items: flex-start; }
+      .spec-row li { padding: 2px 18px; }
+      .spec-row li:nth-child(3) { padding-left: 0; border-left: 0; }
+      .spec-row li:nth-child(4) { padding-left: 18px; }
+      .lightbox .nav { width: 40px; height: 40px; margin-top: -20px; }
+      .lightbox .nav.prev { left: 8px; }
+      .lightbox .nav.next { right: 8px; }
+    }
+    @media (max-width: 620px) {
+      .hero { min-height: 100svh; padding: 104px 0 44px; align-content: start; }
+      .hero-inner { gap: 24px; }
+      .hero-poster { width: 100%; box-shadow: 0 20px 60px rgba(0,0,0,.6); }
+      .hero-actions { gap: 14px; flex-direction: column; }
+      .hero-note { max-width: 290px; }
+      .hero-copy { display: block; width: var(--wrap); margin-top: 18px; text-align: center; }
+      .hero-copy h1 { margin: 0 0 15px; font: 600 clamp(31px, 9vw, 42px)/1.36 var(--serif); letter-spacing: -.03em; color: var(--ivory); text-shadow: 0 2px 28px rgba(0,0,0,.45); }
+      .hero-copy h1 em { font-style: normal; color: var(--gold); }
+      .hero-copy p { margin: 0 auto; max-width: 330px; color: #aeb5d0; font-size: 12.5px; line-height: 1.95; }
+      .site-nav a[href="#story"] { display: none; }
+      .story-grid { grid-template-columns: 1fr; gap: 34px; }
+      .thumb-line { font-size: 16px; }
+      .fusion-cards { grid-template-columns: 1fr; }
+      .fcard { min-height: 0; padding: 24px 22px 22px; }
+      .fcard-top { margin-bottom: 28px; }
+      .fcard-stat { margin-top: 0; padding-top: 20px; }
+      .spec-row { width: 100%; display: grid; grid-template-columns: 1fr 1fr; row-gap: 19px; }
+      .spec-row li { padding: 2px 0 2px 15px; }
+      .spec-row li:nth-child(odd) { padding-left: 0; border-left: 0; }
+      .spec-row li:nth-child(even) { padding-left: 15px; border-left: 1px solid var(--line); }
+      .spec-row li:nth-child(4) { padding-left: 15px; }
+      .link-row { width: 100%; }
+      .link-row .btn { flex: 1 1 30%; padding-inline: 11px; font-size: 10.5px; }
+      .lightbox .big { width: calc(100vw - 24px); border-radius: 4px; }
+      .lightbox .topbar { top: 14px; left: 14px; right: 14px; }
+      .lightbox .caption { display: none; }
+      .lightbox .tool { width: 36px; height: 36px; }
+      .lightbox .nav { width: 36px; height: 36px; margin-top: -18px; }
+      .lightbox .nav.prev { left: 5px; }
+      .lightbox .nav.next { right: 5px; }
+      .lightbox .nav svg { width: 16px; height: 16px; }
+      .footer-main { flex-direction: column; gap: 25px; }
+    }
+    @media (max-width: 390px) {
+      .site-nav { gap: 12px; }
+      .brand { font-size: 13px; gap: 8px; }
+      .brand svg { width: 22px; height: 22px; }
+      .site-nav a[href="#film"] { display: none; }
+      .link-row { flex-direction: column; }
+      .link-row .btn { flex-basis: auto; width: 100%; }
+    }
+    @media (max-height: 460px) {
+      .lightbox .big { width: min(calc(100vw - 96px), calc((100vh - 58px) * 16 / 9)); border-radius: 3px; }
+      .lightbox .topbar { top: 7px; left: 12px; right: 12px; }
+      .lightbox .tool { width: 30px; height: 30px; border-radius: 7px; }
+      .lightbox .nav { width: 34px; height: 34px; margin-top: -17px; }
+      .lightbox .nav.prev { left: 6px; }
+      .lightbox .nav.next { right: 6px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *:before, *:after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+      .js .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+  <script>document.documentElement.className += " js";</script>
+</head>
+<body>
+  <a class="skip-link" href="#film">跳到成片</a>
+
+  <header class="site-header" aria-label="站点主导航">
+    <a class="brand" href="#top" aria-label="HOSHIFURU 首页">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M22.1 4.8a12 12 0 1 0 5.3 19.3A10.2 10.2 0 0 1 22.1 4.8Z"/><path d="M24.1 3.1l1.15 3.25L28.5 7.5l-3.25 1.15L24.1 11.9l-1.15-3.25L19.7 7.5l3.25-1.15z" fill="currentColor" stroke="none"/></svg>
+      <span>HOSHIFURU</span><small>星降る前に</small>
+    </a>
+    <nav class="site-nav" aria-label="页面导航">
+      <a href="#film">FILM</a>
+      <a href="#story">STORYBOARD</a>
+      <a href="#fusion">FUSION</a>
+      <a class="github" href="https://github.com/passlife02/hoshifuru" target="_blank" rel="noopener">GITHUB <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="heroTitle">
+      <img class="hero-aura" src="docs/poster.jpg" alt="" aria-hidden="true">
+      <div class="hero-inner">
+        <h1 id="heroTitle" class="sr-only">HOSHIFURU · 星降る前に — 在星光坠落之前，去见你。</h1>
+        <img class="hero-poster" src="docs/poster.jpg" width="1920" height="1080" alt="HOSHIFURU 星降る前に 正式海报：月牙与彗星划过深夜，银紫长发的少女站在屋顶向星光伸出手。">
+        <div class="hero-actions">
+          <button class="play-link" id="heroPlay" type="button">
+            <span class="play-dot" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.8v12.4L14 8z" fill="currentColor"/></svg></span>
+            <span>PLAY FILM · 00:10</span>
+          </button>
+          <p class="hero-note"><strong>ORIGINAL ANIME TITLE SEQUENCE</strong><br>6 ACTS / 300 FRAMES / ORIGINAL SCORE</p>
+        </div>
+        <div class="hero-copy">
+          <h1>在星光坠落之前，<br><em>去见你。</em></h1>
+          <p>一颗星划过深夜，一个少女从屋顶奔向光。十秒、六幕、一次抵达——每一帧画面、每一枚字、每一声心跳都在同一个时间线上。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FILM -->
+    <section class="section film" id="film" aria-labelledby="filmTitle">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <p class="section-kicker">01 / THE FILM</p>
+            <h2 class="display" id="filmTitle">十秒，<em>一次抵达。</em></h2>
+          </div>
+          <p class="lede"><strong>从仰望，到起跑，再到接住那道星光。</strong> 六幕不是六张幻灯片：同一颗彗星、同一条围巾、同一个 150 BPM 的脉冲，把标题色散、棱镜光扇与速度线串成一条完整情绪曲线。</p>
+        </div>
+
+        <div class="film-frame reveal">
+          <video id="filmPlayer" controls playsinline preload="metadata" poster="docs/poster.jpg" width="1920" height="1080" aria-label="播放 HOSHIFURU 10 秒原创动画片头">
+            <source src="renders/HOSHIFURU_1080p30.mp4" type="video/mp4">
+            你的浏览器不支持 HTML5 视频。请直接下载 <a href="renders/HOSHIFURU_1080p30.mp4">HOSHIFURU_1080p30.mp4</a>。
+          </video>
+        </div>
+
+        <div class="film-meta reveal">
+          <ul class="spec-row" aria-label="成片规格">
+            <li><b>10.000 s</b><span>RUNTIME</span></li>
+            <li><b>1920 × 1080</b><span>30 FPS · 300 FRAMES</span></li>
+            <li><b>150 BPM</b><span>ORIGINAL SCORE</span></li>
+            <li><b>H.264 + AAC</b><span>STEREO · 48 KHZ</span></li>
+          </ul>
+          <div class="link-row" aria-label="下载成片与工程">
+            <a class="btn primary" href="renders/HOSHIFURU_1080p30.mp4" download>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M8 11l4 4 4-4"/><path d="M5 20h14"/></svg>MP4 成片
+            </a>
+            <a class="btn" href="renders/HOSHIFURU_OST_10s.wav" download>原创配乐 WAV</a>
+            <a class="btn" href="ae/HOSHIFURU.aep" download>AE 原生工程</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STORYBOARD -->
+    <section class="section story" id="story" aria-labelledby="storyTitle">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <p class="section-kicker">02 / SIX FRAMES</p>
+            <h2 class="display" id="storyTitle">把一夜，<em>铺成六幕。</em></h2>
+          </div>
+          <p class="lede"><strong>每一幕只留一个主句。</strong> 点击任意画面放大查看；方向键翻页，Esc 或右上角关闭。所有静帧均直接从最终渲染成片抽取。</p>
+        </div>
+
+        <ol class="story-grid">
+          <li class="reveal">
+            <button class="thumb" type="button" data-i="0" aria-label="放大查看第 1 幕 MIDNIGHT 星夜原画">
+              <span class="thumb-visual"><img src="docs/stills/01_midnight.jpg" alt="第一幕 MIDNIGHT：少女在屋顶向划过月夜的彗星伸出手，左侧是日文「真夜中、星が落ちる。」" width="1920" height="1080"></span>
+              <span class="thumb-caption"><span class="thumb-num">01</span><span class="thumb-title">MIDNIGHT</span><span class="thumb-time">0.98 s</span><span class="thumb-line">真夜中、星が落ちる。</span></span>
+            </button>
+          </li>
+          <li class="reveal">
+            <button class="thumb" type="button" data-i="1" aria-label="放大查看第 2 幕 THE CALL 少女仰视特写">
+              <span class="thumb-visual"><img src="docs/stills/02_the_call.jpg" alt="第二幕 THE CALL：银紫长发的少女仰视星空，左侧标题带青色与品红残影「星が、呼んでる。」" width="1920" height="1080"></span>
+              <span class="thumb-caption"><span class="thumb-num">02</span><span class="thumb-title">THE CALL</span><span class="thumb-time">2.58 s</span><span class="thumb-line">星が、呼んでる。</span></span>
+            </button>
+          </li>
+          <li class="reveal">
+            <button class="thumb" type="button" data-i="2" aria-label="放大查看第 3 幕 THE PROMISE 夜越誓言">
+              <span class="thumb-visual"><img src="docs/stills/03_the_promise.jpg" alt="第三幕 THE PROMISE：月夜屋顶全景，左侧双色衬线字「夜を越えて、君に会いに行く。」" width="1920" height="1080"></span>
+              <span class="thumb-caption"><span class="thumb-num">03</span><span class="thumb-title">THE PROMISE</span><span class="thumb-time">3.98 s</span><span class="thumb-line">夜を越えて、君に会いに行く。</span></span>
+            </button>
+          </li>
+          <li class="reveal">
+            <button class="thumb" type="button" data-i="3" aria-label="放大查看第 4 幕 RUN 起跑动势">
+              <span class="thumb-visual"><img src="docs/stills/04_run.jpg" alt="第四幕 RUN：少女斜向上冲，速度线与星带穿过画面，右下是金橙大字「駆けろ。」" width="1920" height="1080"></span>
+              <span class="thumb-caption"><span class="thumb-num">04</span><span class="thumb-title">RUN</span><span class="thumb-time">5.52 s</span><span class="thumb-line">駆けろ。</span></span>
+            </button>
+          </li>
+          <li class="reveal">
+            <button class="thumb" type="button" data-i="4" aria-label="放大查看第 5 幕 STARFALL 星河坍缩高潮">
+              <span class="thumb-visual"><img src="docs/stills/05_starfall.jpg" alt="第五幕 STARFALL：星河坍缩成耀眼白昼，细密棱镜光扇向四周喷射，左下是标题「その光が、夜を焼く。」" width="1920" height="1080"></span>
+              <span class="thumb-caption"><span class="thumb-num">05</span><span class="thumb-title">STARFALL</span><span class="thumb-time">7.25 s</span><span class="thumb-line">その光が、夜を焼く。</span></span>
+            </button>
+          </li>
+          <li class="reveal">
+            <button class="thumb" type="button" data-i="5" aria-label="放大查看第 6 幕 TITLE 片名定版">
+              <span class="thumb-visual"><img src="docs/stills/06_title.jpg" alt="第六幕 TITLE：少女向月夜伸手，画面中央是青粉双色残影大标题「星降る前に」、英文 Before the Star Falls 与中文「在星光坠落之前，去见你。」" width="1920" height="1080"></span>
+              <span class="thumb-caption"><span class="thumb-num">06</span><span class="thumb-title">TITLE</span><span class="thumb-time">9.40 s</span><span class="thumb-line">星降る前に</span></span>
+            </button>
+          </li>
+        </ol>
+
+        <p class="story-foot reveal"><span class="dot" aria-hidden="true"></span><span>STILLS EXTRACTED FROM THE FINAL 1080p30 MASTER</span><span>／</span><span>点击任意缩略图进入灯箱</span></p>
+      </div>
+    </section>
+
+    <!-- FUSION -->
+    <section class="section fusion" id="fusion" aria-labelledby="fusionTitle">
+      <div class="wrap">
+        <div class="fusion-intro reveal">
+          <div>
+            <p class="section-kicker">03 / THE FUSION</p>
+            <h2 class="display" id="fusionTitle">把四种方法，<em>熔成一道光。</em></h2>
+          </div>
+          <p class="lede"><strong>交叉融合，不是把技巧叠在一起。</strong> 标题的错位对应「被呼唤」的不确定，光扇对应星爆的顶点，速度线对应奔跑的方向，文字节奏负责让每一次爆发都有停顿。</p>
+        </div>
+
+        <div class="fusion-cards">
+          <article class="fcard reveal">
+            <div class="fcard-top"><span class="fcard-index">F / 01</span><span class="fcard-tag">标题色散</span></div>
+            <svg class="fcard-icon" viewBox="0 0 40 40" aria-hidden="true"><path d="M6 14h15M9 20h22M6 26h15"/><path d="M22 11h11M20 29h10" opacity=".45"/></svg>
+            <h3>Split Glare</h3>
+            <p>象牙白主字保持清晰，青色与品红残影从两端收拢；终幕再用一条斜切羽化的高光扫过，让标题从「震荡」落到「确定」。</p>
+            <div class="fcard-stat">±46 → ±7 PX · SWEEP AT 8.56 s</div>
+          </article>
+          <article class="fcard cyan reveal">
+            <div class="fcard-top"><span class="fcard-index">F / 02</span><span class="fcard-tag">棱镜光扇</span></div>
+            <svg class="fcard-icon" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 20L20 4M20 20L33 8M20 20L36 20M20 20L33 32M20 20L20 36M20 20L7 32M20 20L4 20M20 20L7 8"/><circle cx="20" cy="20" r="2.2" fill="currentColor" stroke="none"/></svg>
+            <h3>Prismatic Rays</h3>
+            <p>星光坍缩处，78 条宽光扇与 42 根针芒在原生 Shape Layer 里同时喷发，三圈冲击波错峰起跑，再由闪白把能量交给下一拍。</p>
+            <div class="fcard-stat">78 RAYS · 42 NEEDLES · 3 RINGS</div>
+          </article>
+          <article class="fcard pink reveal">
+            <div class="fcard-top"><span class="fcard-index">F / 03</span><span class="fcard-tag">速度线</span></div>
+            <svg class="fcard-icon" viewBox="0 0 40 40" aria-hidden="true"><path d="M5 30L22 19M12 35l19-10M4 20L21 12M27 29l9-2M28 13l8-6"/><path d="M29 8l8-2-2 8"/></svg>
+            <h3>Speed Lines</h3>
+            <p>46 条速度条、28 根白针朝角色伸手的方向放射；青色与品红文字拖影顺着同一对角线倾斜，让「駆けろ。」把画面向上托起。</p>
+            <div class="fcard-stat">46 STREAKS · 28 NEEDLES · 150 BPM</div>
+          </article>
+          <article class="fcard violet reveal">
+            <div class="fcard-top"><span class="fcard-index">F / 04</span><span class="fcard-tag">编辑式节奏</span></div>
+            <svg class="fcard-icon" viewBox="0 0 40 40" aria-hidden="true"><path d="M7 9h26M7 16h19M7 23h26M7 30h14"/><path d="M30 26l4 4-4 4" opacity=".55"/></svg>
+            <h3>Editorial Rhythm</h3>
+            <p>六幕，每幕四拍，只留一个主句。超大衬线、宽字距英文与等宽场记构成层级；和声从 Dm(add9) 的夜色一路走向 Dmaj(add9) 的黎明。</p>
+            <div class="fcard-stat">6 ACTS · 150 BPM · ONE CONTINUOUS PULSE</div>
+          </article>
+        </div>
+
+        <div class="fusion-bottom reveal">
+          <p class="credit-note"><strong>原创边界：</strong>角色、四张场景原画、日 / 英 / 中文案、全部文字图层与光效贴图、原创配乐、AE 构建脚本均为本仓库独立制作。参考项目只用于方法研究，不包含其源码、媒体或画面。</p>
+          <a class="fusion-link" href="FUSION.md">READ THE FUSION NOTES <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-main">
+        <div>
+          <p class="footer-title">星降る前に <span lang="ja">／</span> HOSHIFURU</p>
+          <p class="footer-sub">BEFORE THE STAR FALLS · ORIGINAL ANIME TITLE SEQUENCE · 2026</p>
+        </div>
+        <nav class="footer-links" aria-label="交付物与项目链接">
+          <a class="footer-link" href="renders/HOSHIFURU_1080p30.mp4">FILM · MP4</a>
+          <a class="footer-link" href="renders/HOSHIFURU_OST_10s.wav">SCORE · WAV</a>
+          <a class="footer-link" href="ae/HOSHIFURU.aep">PROJECT · AEP</a>
+          <a class="footer-link" href="docs/contact-sheet.jpg">CONTACT SHEET</a>
+          <a class="footer-link" href="FUSION.md">FUSION NOTES</a>
+          <a class="footer-link" href="https://github.com/passlife02/hoshifuru" target="_blank" rel="noopener">GITHUB ↗</a>
+        </nav>
+      </div>
+      <div class="footer-rule"></div>
+      <p class="footer-small"><span>NATIVE AFTER EFFECTS COMPOSITIONS · ORIGINAL GENERATIVE ART &amp; SOUND</span><span>© 2026 PASS-LIFE-02 · MIT LICENSE</span></p>
+    </div>
+  </footer>
+
+  <!-- Lightbox: focus-trapped image viewer, FLIP transition from thumbnail -->
+  <div class="lightbox" id="lb" role="dialog" aria-modal="true" aria-label="故事板大图查看" aria-hidden="true">
+    <div class="topbar">
+      <span class="count" id="count">1 / 6</span>
+      <span class="caption" id="lightboxCaption"></span>
+      <div class="tools">
+        <a class="tool" id="dl" href="docs/stills/01_midnight.jpg" download aria-label="下载当前静帧">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10"/><path d="M8 11l4 4 4-4"/><path d="M5 20h14"/></svg>
+        </a>
+        <button class="tool" id="close" type="button" aria-label="关闭大图">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+    </div>
+    <button class="nav prev" id="prev" type="button" aria-label="上一张静帧">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>
+    </button>
+    <div class="big" id="big"><img id="bigImg" src="docs/stills/01_midnight.jpg" alt=""></div>
+    <button class="nav next" id="next" type="button" aria-label="下一张静帧">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg>
+    </button>
+  </div>
+
+  <script>
+  (function () {
+    "use strict";
+    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    /* Hero play → scroll to the native video and start playback from the click gesture. */
+    var heroPlay = document.getElementById("heroPlay");
+    var player = document.getElementById("filmPlayer");
+    if (heroPlay && player) {
+      heroPlay.addEventListener("click", function () {
+        player.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+        var p = player.play();
+        if (p && p.catch) { p.catch(function () { /* controls remain available for manual playback */ }); }
+      });
+    }
+
+    /* Scroll reveals: only hide content when JS is on, and never for reduced-motion users. */
+    var revealEls = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
+    if (!reduceMotion && "IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in");
+            io.unobserve(entry.target);
+          }
+        });
+      }, { rootMargin: "0px 0px -6% 0px", threshold: 0.08 });
+      revealEls.forEach(function (el) { io.observe(el); });
+    } else {
+      revealEls.forEach(function (el) { el.classList.add("in"); });
+    }
+
+    /* ── Storyboard lightbox ─────────────────────────────── */
+    var lb = document.getElementById("lb");
+    var big = document.getElementById("big");
+    var bigImg = document.getElementById("bigImg");
+    var count = document.getElementById("count");
+    var caption = document.getElementById("lightboxCaption");
+    var dl = document.getElementById("dl");
+    var closeBtn = document.getElementById("close");
+    var prevBtn = document.getElementById("prev");
+    var nextBtn = document.getElementById("next");
+    var thumbs = Array.prototype.slice.call(document.querySelectorAll(".thumb"));
+    var items = thumbs.map(function (thumb) {
+      var img = thumb.querySelector("img");
+      var title = thumb.querySelector(".thumb-title").textContent;
+      var num = thumb.querySelector(".thumb-num").textContent;
+      var line = thumb.querySelector(".thumb-line").textContent;
+      return { src: img.getAttribute("src"), alt: img.getAttribute("alt"), title: title, num: num, line: line, file: img.getAttribute("src").split("/").pop() };
+    });
+    var idx = 0;
+    var isOpen = false;
+    var closing = false;
+
+    function paint() {
+      var item = items[idx];
+      bigImg.src = item.src;
+      bigImg.alt = item.alt;
+      count.textContent = (idx + 1) + " / " + items.length;
+      caption.textContent = item.num + " · " + item.title + " · " + item.line;
+      dl.href = item.src;
+      dl.setAttribute("download", item.file);
+    }
+
+    function openLightbox(i, fromThumb) {
+      idx = i;
+      isOpen = true;
+      closing = false;
+      paint();
+      lb.style.display = "flex";
+      lb.setAttribute("aria-hidden", "false");
+      document.body.classList.add("lightbox-open");
+      if (fromThumb && fromThumb.getBoundingClientRect) {
+        var tr = fromThumb.getBoundingClientRect();
+        var br = big.getBoundingClientRect();
+        if (tr.width && br.width && !reduceMotion) {
+          var s = tr.width / br.width;
+          var dx = (tr.left + tr.width / 2) - (br.left + br.width / 2);
+          var dy = (tr.top + tr.height / 2) - (br.top + br.height / 2);
+          big.animate([
+            { transform: "translate(" + dx + "px," + dy + "px) scale(" + s + ")", opacity: .45 },
+            { transform: "none", opacity: 1 }
+          ], { duration: 300, easing: "cubic-bezier(.2,.8,.25,1)" });
+        }
+      }
+      window.setTimeout(function () { if (isOpen) { closeBtn.focus({ preventScroll: true }); } }, 0);
+    }
+
+    function closeLightbox() {
+      if (!isOpen || closing) return;
+      closing = true;
+      isOpen = false;
+      var trigger = thumbs[idx];
+      var tr = trigger.getBoundingClientRect();
+      var br = big.getBoundingClientRect();
+      if (tr.width && br.width && !reduceMotion) {
+        var s = tr.width / br.width;
+        var dx = (tr.left + tr.width / 2) - (br.left + br.width / 2);
+        var dy = (tr.top + tr.height / 2) - (br.top + br.height / 2);
+        var a = big.animate([
+          { transform: "none", opacity: 1 },
+          { transform: "translate(" + dx + "px," + dy + "px) scale(" + s + ")", opacity: .4 }
+        ], { duration: 240, easing: "ease-in", fill: "forwards" });
+        a.onfinish = function () { a.cancel(); };
+      }
+      var duration = reduceMotion ? 0 : 240;
+      var lbA = lb.animate([{ opacity: 1 }, { opacity: 0 }], { duration: duration, easing: "ease-in", fill: "forwards" });
+      lbA.onfinish = function () {
+        lb.style.display = "none";
+        lbA.cancel();
+        lb.style.opacity = "";
+        lb.setAttribute("aria-hidden", "true");
+        document.body.classList.remove("lightbox-open");
+        closing = false;
+        trigger.focus({ preventScroll: true });
+      };
+    }
+
+    function step(d) {
+      if (!isOpen) return;
+      idx = (idx + d + items.length) % items.length;
+      paint();
+      if (!reduceMotion) {
+        big.animate([{ opacity: .35 }, { opacity: 1 }], { duration: 180, easing: "ease-out" });
+      }
+      // Warm the two adjacent frames from the same static files.
+      [items[(idx + 1) % items.length], items[(idx + items.length - 1) % items.length]].forEach(function (item) {
+        var preload = new Image();
+        preload.src = item.src;
+      });
+    }
+
+    thumbs.forEach(function (thumb) {
+      thumb.addEventListener("click", function () { openLightbox(Number(thumb.getAttribute("data-i")), thumb); });
+    });
+    closeBtn.addEventListener("click", closeLightbox);
+    prevBtn.addEventListener("click", function () { step(-1); });
+    nextBtn.addEventListener("click", function () { step(1); });
+    lb.addEventListener("click", function (event) { if (event.target === lb) closeLightbox(); });
+
+    document.addEventListener("keydown", function (event) {
+      if (!isOpen) return;
+      if (event.key === "Escape") { event.preventDefault(); closeLightbox(); }
+      else if (event.key === "ArrowRight") { event.preventDefault(); step(1); }
+      else if (event.key === "ArrowLeft") { event.preventDefault(); step(-1); }
+      else if (event.key === "Tab") {
+        // Keep keyboard focus inside the open dialog.
+        var focusables = [prevBtn, nextBtn, dl, closeBtn];
+        var at = focusables.indexOf(document.activeElement);
+        if (at === -1) { event.preventDefault(); focusables[0].focus(); }
+        else if (event.shiftKey && at === 0) { event.preventDefault(); focusables[focusables.length - 1].focus(); }
+        else if (!event.shiftKey && at === focusables.length - 1) { event.preventDefault(); focusables[0].focus(); }
+      }
+    });
+  })();
+  </script>
+</body>
+</html>

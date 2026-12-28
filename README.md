@@ -10,13 +10,12 @@
 
 | 入口 | 内容 |
 |---|---|
+| **[在线放映 · GitHub Pages](https://passlife02.github.io/hoshifuru/)** | 无需下载即可观看成片、翻看六幕故事板并进入灯箱 |
 | **[▶ 观看成片 · HOSHIFURU_1080p30.mp4](renders/HOSHIFURU_1080p30.mp4)** | 1920×1080 / 30 fps / 10.000 s，H.264 + AAC，带原创配乐 |
 | **[打开离线放映页 · index.html](index.html)** | 可直接双击打开；含成片播放、六幕故事板灯箱、原画/工程/配乐下载，零外部请求 |
 | **[原创配乐 · HOSHIFURU_OST_10s.wav](renders/HOSHIFURU_OST_10s.wav)** | 48 kHz 立体声 24-bit PCM，150 BPM，2.88 MB |
 | **[After Effects 工程 · HOSHIFURU.aep](ae/HOSHIFURU.aep)** | AE 2025 原生分层工程，约 2.23 MB / 60 个项目条目，路径可移植 |
 | **[交叉融合说明 · FUSION.md](FUSION.md)** | 四种借鉴方法的落点、六幕时间码、优化过程与验收记录 |
-
-> 如果当前环境提供 GitHub Pages，上方 `index.html` 也可直接作为在线放映页访问。
 
 ## 成片总览
 
